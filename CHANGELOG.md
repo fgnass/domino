@@ -1,4 +1,6 @@
 # domino x.x.x (not yet released)
+* Namespaced attributes written without a value in SVG and MathML (such as
+  `<svg xml:lang>`) now get an empty value instead of their namespace URI.
 * `:lang()` does case-insensitive extended filtering per Selectors 4,
   accepts a list of ranges, and honors `xml:lang` and the
   `Content-Language` pragma.

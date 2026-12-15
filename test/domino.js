@@ -1573,3 +1573,24 @@ exports.unsupportedFormPseudoClasses = function() {
       .should.throw(sel + ' is not supported.');
   });
 };
+
+exports.valuelessForeignAttributes = function() {
+  // Namespaced attributes in foreign content with no value (as in
+  // html5lib-tests webkit02.dat) must have an empty value.
+  var doc = domino.createDocument(
+    '<svg xml:base xml:lang xlink:href xmlns:xlink><math xlink:title>');
+  var svg = doc.querySelector('svg');
+  var attrs = {};
+  Array.prototype.forEach.call(svg.attributes, function(a) {
+    attrs[a.name] = [a.value, a.namespaceURI];
+  });
+  attrs.should.eql({
+    'xml:base': ['', 'http://www.w3.org/XML/1998/namespace'],
+    'xml:lang': ['', 'http://www.w3.org/XML/1998/namespace'],
+    'xlink:href': ['', 'http://www.w3.org/1999/xlink'],
+    'xmlns:xlink': ['', 'http://www.w3.org/2000/xmlns/']
+  });
+  var math = doc.querySelector('math');
+  math.getAttributeNS('http://www.w3.org/1999/xlink', 'title')
+    .should.equal('');
+};
